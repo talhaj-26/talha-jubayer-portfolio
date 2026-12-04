@@ -1,0 +1,49 @@
+<section id="experience" class="experience section theme--light" aria-label="Experience and education">
+  <div class="container">
+    <app-section-heading
+      eyebrow="Experience and education"
+      title="Where the work began."
+      lede="Hospitality, leadership and a deliberate move into software development."
+    />
+
+    <div class="experience__layout">
+      <ol class="experience__timeline">
+        @for (item of experiences; track item.organization) {
+          <li class="experience__entry" appReveal>
+            <p class="experience__period">{{ item.period }}</p>
+            <h3>{{ item.role }}</h3>
+            <p class="experience__organization">{{ item.organization }}</p>
+
+            <ul class="experience__duties">
+              @for (duty of item.responsibilities; track duty) {
+                <li>{{ duty }}</li>
+              }
+            </ul>
+
+            <ul class="experience__skills" aria-label="Transferable skills">
+              @for (skill of item.transferableSkills; track skill) {
+                <li>{{ skill }}</li>
+              }
+            </ul>
+          </li>
+        }
+      </ol>
+
+      <aside class="experience__aside" aria-label="Education and training" appReveal>
+        <div class="experience__card">
+          <p class="eyebrow">Education</p>
+          <h3>{{ education.degree }}</h3>
+          <p>{{ education.field }}</p>
+          <p class="experience__year">Graduation {{ education.graduationYear }}</p>
+        </div>
+
+        <div class="experience__card experience__card--training">
+          <p class="eyebrow">Professional training</p>
+          <h3>{{ training.program }}</h3>
+          <p>{{ training.focus }}</p>
+          <span class="experience__badge">In progress</span>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,38 @@
+<section id="contact" class="contact section theme--dark" aria-label="Contact">
+  <div class="container contact__inner">
+    <p class="eyebrow">Contact</p>
+    <h2 class="contact__title">Let's build something meaningful.</h2>
+    <p class="contact__lede">
+      I'm always interested in thoughtful problems, practical collaboration and new learning
+      opportunities. The simplest way to reach me is email.
+    </p>
+
+    <p class="contact__email">{{ profile.email }}</p>
+
+    <div class="contact__actions">
+      <a class="btn btn--primary" appMagnetic [href]="'mailto:' + profile.email">
+        Email me <span aria-hidden="true">↗</span>
+      </a>
+      <button class="btn btn--ghost" appMagnetic type="button" (click)="copyEmail()">Copy email</button>
+    </div>
+
+    @if (copyState() !== 'idle') {
+      <p class="contact__feedback" role="status">
+        @if (copyState() === 'copied') {
+          Email address copied to clipboard.
+        } @else {
+          Copy failed — please select the address manually.
+        }
+      </p>
+    }
+
+    <nav class="contact__socials" aria-label="Social profiles">
+      @for (link of profile.socialLinks; track link.url) {
+        <a [href]="link.url" target="_blank" rel="noopener noreferrer">
+          <app-social-icon [label]="link.label" />
+          <span>{{ link.label }}</span>
+        </a>
+      }
+    </nav>
+  </div>
+</section>

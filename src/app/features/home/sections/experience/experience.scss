@@ -1,0 +1,123 @@
+@use '../../../../../styles/mixins' as m;
+
+.experience {
+  &__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: var(--space-2xl);
+
+    @include m.down(lg) {
+      grid-template-columns: 1fr;
+      gap: var(--space-xl);
+    }
+  }
+
+  &__timeline {
+    display: grid;
+    gap: var(--space-md);
+  }
+
+  &__entry {
+    padding-inline-start: var(--space-md);
+    border-inline-start: 2px solid var(--accent);
+
+    h3 {
+      font-size: 1.25rem;
+    }
+  }
+
+  &__period {
+    color: var(--text-muted);
+    font-size: 0.8125rem;
+    letter-spacing: 0.04em;
+  }
+
+  &__organization {
+    margin-top: var(--space-3xs);
+    color: var(--text-secondary);
+    font-size: 0.9375rem;
+  }
+
+  &__duties {
+    display: grid;
+    gap: var(--space-3xs);
+    margin-top: var(--space-sm);
+    color: var(--text-muted);
+    font-size: 0.875rem;
+
+    li {
+      padding-inline-start: var(--space-sm);
+      position: relative;
+
+      &::before {
+        content: '';
+        position: absolute;
+        inset-inline-start: 0;
+        top: 0.6em;
+        width: 0.35rem;
+        height: 1px;
+        background: var(--accent);
+      }
+    }
+  }
+
+  &__skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs);
+    margin-top: var(--space-sm);
+
+    li {
+      padding: var(--space-3xs) var(--space-2xs);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      color: var(--accent);
+      font-size: 0.75rem;
+    }
+  }
+
+  &__aside {
+    display: grid;
+    align-content: start;
+    gap: var(--space-md);
+  }
+
+  &__card {
+    padding: var(--space-md);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface-raised);
+
+    h3 {
+      font-size: 1.25rem;
+    }
+
+    p:not(.eyebrow) {
+      margin-top: var(--space-2xs);
+      color: var(--text-secondary);
+      font-size: 0.9375rem;
+    }
+
+    &--training {
+      border-color: var(--accent);
+    }
+  }
+
+  &__year {
+    color: var(--text-muted);
+    font-size: 0.8125rem;
+  }
+
+  &__badge {
+    display: inline-block;
+    margin-top: var(--space-sm);
+    padding: var(--space-3xs) var(--space-2xs);
+    border: 1px solid var(--accent);
+    border-radius: var(--radius-pill);
+    color: var(--accent);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+}

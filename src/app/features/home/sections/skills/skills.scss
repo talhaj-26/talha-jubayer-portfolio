@@ -1,0 +1,89 @@
+@use '../../../../../styles/mixins' as m;
+
+.skills {
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-md);
+
+    @include m.down(lg) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include m.down(sm) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__card {
+    padding: var(--space-md);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface-raised);
+    transition:
+      border-color var(--duration-base) var(--ease-out),
+      transform var(--duration-base) var(--ease-out);
+
+    &:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+  }
+
+  &__card-head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+
+    h3 {
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+  }
+
+  &__icon {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    color: var(--accent);
+
+    app-skill-icon {
+      display: inline-flex;
+    }
+  }
+
+  &__description {
+    margin-top: var(--space-sm);
+    color: var(--text-muted);
+    font-size: 0.875rem;
+  }
+
+  &__list {
+    display: grid;
+    gap: var(--space-2xs);
+    margin-top: var(--space-md);
+
+    li {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0 var(--space-sm);
+      padding-block: var(--space-3xs);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9375rem;
+
+      &:last-child {
+        border-bottom: 0;
+      }
+    }
+
+    small {
+      color: var(--text-muted);
+      font-size: 0.6875rem;
+    }
+  }
+}

@@ -1,0 +1,46 @@
+@use '../../../../styles/mixins' as m;
+
+.profile-photo {
+  margin: 0;
+
+  &__frame {
+    position: relative;
+    aspect-ratio: 553 / 711;
+    overflow: hidden;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    background: linear-gradient(165deg, var(--surface-raised), var(--ink-950));
+    box-shadow: var(--shadow-md), var(--shadow-glow);
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+  }
+
+  &__sheen {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 58%, rgb(5 7 12 / 42%));
+    pointer-events: none;
+  }
+
+  &__caption {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    margin-top: var(--space-sm);
+    color: var(--text-muted);
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  &__caption-rule {
+    flex: 0 0 1.5rem;
+    height: 1px;
+    background: var(--accent);
+  }
+}

@@ -1,0 +1,31 @@
+<section id="skills" class="skills section theme--light" aria-label="Engineering arsenal">
+  <div class="container">
+    <app-section-heading
+      eyebrow="Engineering arsenal"
+      title="Tools I use to build."
+      lede="A practical toolkit across the interface, the server, the database and the work around them."
+    />
+
+    <div class="skills__grid">
+      @for (group of groups; track group.title) {
+        <article class="skills__card" appReveal>
+          <div class="skills__card-head">
+            <span class="skills__icon"><app-skill-icon [icon]="group.icon" /></span>
+            <h3>{{ group.title }}</h3>
+          </div>
+          <p class="skills__description">{{ group.description }}</p>
+          <ul class="skills__list">
+            @for (skill of group.skills; track skill.name) {
+              <li>
+                <span>{{ skill.name }}</span>
+                @if (skill.note) {
+                  <small>{{ skill.note }}</small>
+                }
+              </li>
+            }
+          </ul>
+        </article>
+      }
+    </div>
+  </div>
+</section>

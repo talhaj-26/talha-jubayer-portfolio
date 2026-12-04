@@ -1,0 +1,19 @@
+<section id="achievements" class="achievements section theme--light" aria-label="Achievements">
+  <div class="container">
+    <app-section-heading
+      eyebrow="Achievements"
+      title="Milestones so far."
+      lede="Verified steps along the path from hospitality into software development."
+    />
+
+    <ol class="achievements__grid">
+      @for (item of achievements; track item.title; let i = $index) {
+        <li class="achievements__item" appReveal>
+          <span class="achievements__index" aria-hidden="true">0{{ i + 1 }}</span>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.description }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>

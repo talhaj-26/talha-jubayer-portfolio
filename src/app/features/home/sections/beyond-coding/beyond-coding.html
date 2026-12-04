@@ -1,0 +1,19 @@
+<section id="beyond-coding" class="beyond section theme--dark" aria-label="Beyond coding">
+  <div class="container">
+    <app-section-heading
+      eyebrow="Beyond coding"
+      title="The person behind the code."
+      lede="Experiences that shaped how I communicate, collaborate and keep learning."
+    />
+
+    <ol class="beyond__grid">
+      @for (interest of interests; track interest.title; let i = $index) {
+        <li class="beyond__item" appReveal>
+          <span class="beyond__index" aria-hidden="true">0{{ i + 1 }}</span>
+          <h3>{{ interest.title }}</h3>
+          <p>{{ interest.description }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>

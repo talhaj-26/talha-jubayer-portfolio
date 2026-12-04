@@ -1,0 +1,131 @@
+@use '../../../styles/mixins' as m;
+
+.case-study {
+  position: relative;
+  z-index: 1;
+  min-height: calc(100dvh - var(--header-height));
+  padding-block: var(--space-xl) var(--space-3xl);
+
+  &__back {
+    display: inline-block;
+    margin-bottom: var(--space-lg);
+    font-size: 0.875rem;
+  }
+
+  &__header {
+    max-width: 52rem;
+    margin-bottom: var(--space-xl);
+
+    h1 {
+      font-size: var(--fs-h2);
+      letter-spacing: -0.03em;
+    }
+  }
+
+  &__summary {
+    margin-top: var(--space-md);
+    color: var(--text-secondary);
+    font-size: var(--fs-lede);
+  }
+
+  &__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: start;
+    gap: var(--space-2xl);
+
+    @include m.down(lg) {
+      grid-template-columns: 1fr;
+      gap: var(--space-lg);
+    }
+  }
+
+  &__visual {
+    @include m.up(lg) {
+      position: sticky;
+      top: calc(var(--header-height) + var(--space-lg));
+    }
+  }
+
+  &__content {
+    display: grid;
+    gap: var(--space-lg);
+  }
+
+  &__block {
+    h2 {
+      margin-bottom: var(--space-sm);
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    p {
+      color: var(--text-secondary);
+      font-size: 0.9375rem;
+    }
+  }
+
+  &__stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs);
+
+    li {
+      padding: var(--space-3xs) var(--space-2xs);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-pill);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+  }
+
+  &__list {
+    display: grid;
+    gap: var(--space-2xs);
+
+    li {
+      padding-inline-start: var(--space-md);
+      position: relative;
+      color: var(--text-secondary);
+      font-size: 0.9375rem;
+
+      &::before {
+        content: '';
+        position: absolute;
+        inset-inline-start: 0;
+        top: 0.6em;
+        width: 0.5rem;
+        height: 1px;
+        background: var(--accent);
+      }
+    }
+  }
+
+  &__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+
+  &__note {
+    color: var(--text-muted);
+    font-size: 0.8125rem;
+  }
+
+  &--missing {
+    display: grid;
+    align-content: center;
+    text-align: center;
+
+    h1 {
+      font-size: var(--fs-h2);
+    }
+
+    .btn {
+      justify-self: center;
+      margin-top: var(--space-lg);
+    }
+  }
+}

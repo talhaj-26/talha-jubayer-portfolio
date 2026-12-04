@@ -1,0 +1,11 @@
+<button
+  class="back-to-top"
+  type="button"
+  [class.back-to-top--visible]="visible()"
+  [attr.aria-hidden]="!visible()"
+  [attr.tabindex]="visible() ? 0 : -1"
+  aria-label="Back to top"
+  (click)="scrollToTop()"
+>
+  <span aria-hidden="true">↑</span>
+</button>

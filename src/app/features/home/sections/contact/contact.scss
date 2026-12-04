@@ -1,0 +1,69 @@
+@use '../../../../../styles/mixins' as m;
+
+.contact {
+  &__inner {
+    max-width: 52rem;
+  }
+
+  &__title {
+    font-size: var(--fs-h2);
+    letter-spacing: -0.03em;
+  }
+
+  &__lede {
+    margin-top: var(--space-md);
+    color: var(--text-secondary);
+    font-size: var(--fs-lede);
+  }
+
+  &__email {
+    margin-top: var(--space-xl);
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 1.2rem + 2vw, 2.5rem);
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    margin-top: var(--space-md);
+  }
+
+  &__feedback {
+    margin-top: var(--space-sm);
+    color: var(--accent);
+    font-size: 0.875rem;
+  }
+
+  &__socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    margin-top: var(--space-xl);
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--border);
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2xs);
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+      transition: color var(--duration-fast) var(--ease-out);
+
+      &:hover {
+        color: var(--accent);
+      }
+
+      app-social-icon {
+        display: inline-flex;
+      }
+    }
+
+    @include m.down(sm) {
+      gap: var(--space-sm);
+    }
+  }
+}

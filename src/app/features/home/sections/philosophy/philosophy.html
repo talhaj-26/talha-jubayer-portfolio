@@ -1,0 +1,19 @@
+<section id="philosophy" class="philosophy section theme--dark" aria-label="Development philosophy">
+  <div class="container">
+    <app-section-heading
+      eyebrow="Development philosophy"
+      title="How I approach the work."
+      lede="Principles that guide the code I write, the systems I design and the way I keep improving."
+    />
+
+    <ol class="philosophy__grid">
+      @for (principle of principles; track principle.title; let i = $index) {
+        <li class="philosophy__item" appReveal>
+          <span class="philosophy__index" aria-hidden="true">0{{ i + 1 }}</span>
+          <h3>{{ principle.title }}</h3>
+          <p>{{ principle.description }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>

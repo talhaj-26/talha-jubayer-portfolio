@@ -1,0 +1,8 @@
+@if (enabled()) {
+  <span class="custom-cursor__ring" aria-hidden="true"></span>
+  <span class="custom-cursor__dot" aria-hidden="true"></span>
+  <span class="custom-cursor__ripple" aria-hidden="true"></span>
+  @if (label()) {
+    <span class="custom-cursor__label" aria-hidden="true">{{ label() }}</span>
+  }
+}

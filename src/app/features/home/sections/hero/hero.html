@@ -1,0 +1,67 @@
+<section id="hero" class="hero theme--dark" aria-label="Introduction">
+  <div class="hero__backdrop" aria-hidden="true">
+    <span class="hero__glow hero__glow--one"></span>
+    <span class="hero__glow hero__glow--two"></span>
+    <span class="hero__grid"></span>
+  </div>
+
+  <div class="container hero__inner">
+    <div class="hero__copy">
+      <p class="eyebrow hero__eyebrow">{{ profile.role }}</p>
+
+      <h1 id="hero-title" class="hero__title" [attr.aria-label]="profile.name">
+        <span class="hero__title-line">{{ nameParts[0] }}</span>
+        <span class="hero__title-line hero__title-line--accent">{{ nameParts[1] }}</span>
+      </h1>
+
+      <p class="hero__tagline">{{ profile.tagline }}</p>
+      <p class="hero__intro">{{ profile.introduction }}</p>
+
+      <p class="hero__status">
+        <span class="hero__status-dot" aria-hidden="true"></span>
+        In training — {{ training.program }}
+      </p>
+
+      <div class="hero__actions">
+        <a class="btn btn--primary" appMagnetic [routerLink]="['/']" fragment="work">Explore My Work</a>
+        <a
+          class="btn btn--ghost"
+          appMagnetic
+          href="/files/Talha-Jubayer-CV.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="View CV in a new tab"
+        >
+          View CV <span aria-hidden="true">↗</span>
+        </a>
+        <a class="btn btn--ghost" appMagnetic [routerLink]="['/']" fragment="contact">Contact Me</a>
+      </div>
+
+      <ul class="hero__socials" aria-label="Social profiles">
+        @for (link of socialLinks; track link.url) {
+          <li>
+            <a
+              [href]="link.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              [attr.aria-label]="link.label"
+            >
+              <app-social-icon [label]="link.label" />
+              <span>{{ link.label }}</span>
+            </a>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <div class="hero__visual">
+      <span class="hero__portrait-glow" aria-hidden="true"></span>
+      <app-profile-photo [src]="profile.photoUrl" [alt]="profile.photoAlt" />
+    </div>
+  </div>
+
+  <div class="container hero__scroll" aria-hidden="true">
+    <span>Scroll to explore</span>
+    <span class="hero__scroll-line"></span>
+  </div>
+</section>

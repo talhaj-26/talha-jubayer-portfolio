@@ -1,0 +1,29 @@
+<section id="about" class="about section theme--light" aria-label="About me">
+  <div class="container about__inner">
+    <div class="about__lead" appReveal>
+      <app-section-heading eyebrow="About me" title="A developer shaped by people." />
+      <p class="about__language">Languages: {{ profile.languages.join(' · ') }}</p>
+      <span class="about__index" aria-hidden="true">01</span>
+    </div>
+
+    <div class="about__body">
+      <div class="about__narrative" appReveal>
+        @for (paragraph of profile.aboutNarrative; track $index) {
+          <p>{{ paragraph }}</p>
+        }
+      </div>
+
+      <aside class="about__strengths" aria-label="Professional strengths" appReveal>
+        @for (strength of profile.strengths; track strength.label; let i = $index) {
+          <div class="about__strength">
+            <span class="about__strength-index" aria-hidden="true">0{{ i + 1 }}</span>
+            <div>
+              <h3>{{ strength.label }}</h3>
+              <p>{{ strength.detail }}</p>
+            </div>
+          </div>
+        }
+      </aside>
+    </div>
+  </div>
+</section>

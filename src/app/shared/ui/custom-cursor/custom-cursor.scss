@@ -1,0 +1,117 @@
+:host {
+  --cursor-x: -100px;
+  --cursor-y: -100px;
+  --cursor-ring-x: -100px;
+  --cursor-ring-y: -100px;
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  display: block;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+:host(.custom-cursor--active) {
+  opacity: 1;
+}
+
+:host(.custom-cursor--hidden) {
+  opacity: 0;
+}
+
+.custom-cursor {
+  &__ring,
+  &__dot,
+  &__ripple,
+  &__label {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+
+  &__ring,
+  &__dot {
+    border-radius: 50%;
+    transform: translate3d(var(--cursor-ring-x), var(--cursor-ring-y), 0) translate(-50%, -50%);
+    transition:
+      width var(--duration-base) var(--ease-out),
+      height var(--duration-base) var(--ease-out),
+      border-color var(--duration-base) var(--ease-out),
+      opacity var(--duration-fast) var(--ease-out);
+  }
+
+  &__ring {
+    width: 2.4rem;
+    height: 2.4rem;
+    border: 1px solid var(--accent);
+    box-shadow: 0 0 18px rgb(200 166 107 / 22%);
+    opacity: 0.9;
+  }
+
+  &__dot {
+    width: 0.38rem;
+    height: 0.38rem;
+    background: var(--accent);
+    box-shadow: 0 0 12px rgb(200 166 107 / 75%);
+    transform: translate3d(var(--cursor-x), var(--cursor-y), 0) translate(-50%, -50%);
+    transition:
+      width var(--duration-fast) var(--ease-out),
+      height var(--duration-fast) var(--ease-out);
+  }
+
+  &__ripple {
+    width: 1.6rem;
+    height: 1.6rem;
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+    opacity: 0;
+    transform: translate3d(var(--cursor-x), var(--cursor-y), 0) translate(-50%, -50%) scale(0.6);
+  }
+
+  &__label {
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--radius-pill);
+    background: var(--accent);
+    color: var(--ink-950);
+    font-size: 0.5625rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    white-space: nowrap;
+    transform: translate3d(calc(var(--cursor-x) + 18px), calc(var(--cursor-y) + 18px), 0);
+  }
+
+  :host(.custom-cursor--interactive) &__ring {
+    width: 3.4rem;
+    height: 3.4rem;
+    border-color: var(--champagne-300);
+  }
+
+  :host(.custom-cursor--interactive) &__dot {
+    width: 0.28rem;
+    height: 0.28rem;
+  }
+
+  :host(.custom-cursor--clicked) &__ripple {
+    animation: cursor-ripple 260ms var(--ease-out);
+  }
+
+  :host(.custom-cursor--clicked) &__ring {
+    width: 2rem;
+    height: 2rem;
+  }
+}
+
+@keyframes cursor-ripple {
+  from {
+    opacity: 0.65;
+    transform: translate3d(var(--cursor-x), var(--cursor-y), 0) translate(-50%, -50%) scale(0.6);
+  }
+
+  to {
+    opacity: 0;
+    transform: translate3d(var(--cursor-x), var(--cursor-y), 0) translate(-50%, -50%) scale(2.1);
+  }
+}

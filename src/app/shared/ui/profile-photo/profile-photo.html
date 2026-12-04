@@ -1,0 +1,20 @@
+<figure class="profile-photo">
+  <div class="profile-photo__frame">
+    <img
+      class="profile-photo__image"
+      [src]="src()"
+      [alt]="alt()"
+      width="1106"
+      height="1422"
+      loading="eager"
+      decoding="async"
+      fetchpriority="high"
+    />
+    <span class="profile-photo__sheen" aria-hidden="true"></span>
+  </div>
+
+  <figcaption class="profile-photo__caption" aria-hidden="true">
+    <span class="profile-photo__caption-rule"></span>
+    Professional portrait
+  </figcaption>
+</figure>

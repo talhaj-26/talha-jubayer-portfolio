@@ -1,59 +1,45 @@
-# TalhaJubayerPortfolio
+# Talha Jubayer — Developer Portfolio
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.31.
+Premium Angular 21 personal portfolio for Talha Jubayer — Software Developer focused on full-stack
+development. **Turning Ideas Into Digital Solutions.**
 
-## Development server
+## Features
 
-To start a local development server, run:
+- 13 cinematic portfolio sections + lazy case-study routes (`/work/:slug`)
+- Static professional profile photograph
+- View CV action opening `public/files/Talha-Jubayer-CV.pdf` in a new browser tab
+- GSAP/ScrollTrigger motion, custom cursor, magnetic interactions and ambient canvas background
+- Seven verified projects, including the separate TRAVIXA Android App
+- Responsive, accessible, reduced-motion aware
 
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Commands
 
 ```bash
-ng generate component component-name
+npm install
+npm start          # http://localhost:4200/
+npm run build      # production build -> dist/talha-jubayer-portfolio/browser
+npm test
+npm audit --omit=dev
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Documentation
 
-```bash
-ng generate --help
-```
+- Bangla project documentation: [`docs/PROJECT_DOCUMENTATION_BN.md`](docs/PROJECT_DOCUMENTATION_BN.md)
+- Free deployment guide: [`docs/deployment-guide.md`](docs/deployment-guide.md)
+- Asset sources & licences: [`docs/ASSET_ATTRIBUTION.md`](docs/ASSET_ATTRIBUTION.md)
 
-## Building
+## Assets
 
-To build the project run:
+- Profile photo: `public/images/profile/talha-profile.jpg`
+- CV: `public/files/Talha-Jubayer-CV.pdf`
+- Android screenshot: `public/images/projects/travixa-android-home.jpg`
+- Favicons: `public/favicon.svg`, `public/favicon.ico`, `public/favicon-32.png`
 
-```bash
-ng build
-```
+No backend, SSR, database, 3D character or paid service is required.
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Static hosting
 
-## Running unit tests
+Recommended: Cloudflare Pages free tier. Build command `npm run build`, output
+`dist/talha-jubayer-portfolio/browser`. SPA fallback is provided by `public/_redirects`.
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+No commit, push or deployment has been performed by the assistant.

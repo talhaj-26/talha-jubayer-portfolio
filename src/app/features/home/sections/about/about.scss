@@ -1,0 +1,107 @@
+@use '../../../../../styles/mixins' as m;
+
+.about {
+  overflow: hidden;
+
+  &__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: var(--space-2xl);
+
+    @include m.down(lg) {
+      grid-template-columns: 1fr;
+      gap: var(--space-xl);
+    }
+  }
+
+  &__lead {
+    position: relative;
+
+    @include m.up(lg) {
+      position: sticky;
+      top: calc(var(--header-height) + var(--space-lg));
+      align-self: start;
+    }
+  }
+
+  &__language {
+    color: var(--text-muted);
+    font-size: 0.8125rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  &__index {
+    position: absolute;
+    top: -2rem;
+    right: 0;
+    color: var(--border-strong);
+    font-family: var(--font-display);
+    font-size: clamp(6rem, 12vw, 11rem);
+    line-height: 1;
+    pointer-events: none;
+
+    @include m.down(lg) {
+      display: none;
+    }
+  }
+
+  &__narrative {
+    display: grid;
+    gap: var(--space-md);
+    max-width: 44rem;
+    color: var(--text-secondary);
+    font-size: var(--fs-lede);
+    line-height: 1.7;
+
+    p:first-of-type::first-letter {
+      float: left;
+      margin: 0.1em 0.12em 0 0;
+      color: var(--accent);
+      font-family: var(--font-display);
+      font-size: 3.4em;
+      line-height: 0.8;
+    }
+  }
+
+  &__strengths {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-md);
+    margin-top: var(--space-xl);
+
+    @include m.down(sm) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__strength {
+    display: flex;
+    gap: var(--space-sm);
+    padding: var(--space-md);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface-raised);
+    box-shadow: var(--shadow-sm);
+
+    h3 {
+      margin-bottom: var(--space-3xs);
+      font-size: 1.0625rem;
+      letter-spacing: -0.01em;
+    }
+
+    p {
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      line-height: 1.55;
+    }
+  }
+
+  &__strength-index {
+    flex: 0 0 auto;
+    color: var(--accent);
+    font-family: var(--font-display);
+    font-size: 0.875rem;
+    letter-spacing: 0.06em;
+  }
+}

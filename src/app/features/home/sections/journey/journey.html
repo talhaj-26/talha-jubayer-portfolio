@@ -1,0 +1,33 @@
+<section id="journey" class="journey section theme--dark" aria-label="Career journey">
+  <div class="container">
+    <app-section-heading
+      eyebrow="Career journey"
+      title="From guest experience to software engineering"
+      [lede]="lede"
+    />
+
+    <ol class="journey__timeline">
+      <span class="journey__progress" aria-hidden="true"></span>
+      @for (step of steps; track step.id) {
+        <li class="journey__step" [attr.data-track]="step.track" appReveal>
+          <span class="journey__marker" aria-hidden="true"></span>
+          <p class="journey__period">{{ step.period }}</p>
+
+          <div class="journey__card">
+            <div class="journey__card-head">
+              <h3>{{ step.title }}</h3>
+              <span class="journey__track">{{ step.track }}</span>
+            </div>
+            <p class="journey__organization">{{ step.organization }}</p>
+            <p class="journey__description">{{ step.description }}</p>
+            @if (step.status === 'in-progress') {
+              <span class="journey__badge">In progress</span>
+            }
+          </div>
+        </li>
+      }
+    </ol>
+
+    <p class="journey__note" appReveal>{{ insight }}</p>
+  </div>
+</section>

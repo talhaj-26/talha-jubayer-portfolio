@@ -1,0 +1,48 @@
+<header id="top" class="site-header">
+  <div class="container site-header__inner">
+    <a class="site-header__brand" [routerLink]="['/']" (click)="closeMenu()">
+      <span class="site-header__monogram">TJ</span>
+      <span class="site-header__name">Talha Jubayer</span>
+    </a>
+
+    <button
+      #toggle
+      class="site-header__toggle"
+      type="button"
+      (click)="toggleMenu()"
+      [attr.aria-expanded]="menuOpen()"
+      aria-controls="primary-navigation"
+      [attr.aria-label]="menuOpen() ? 'Close navigation' : 'Open navigation'"
+    >
+      <span class="site-header__toggle-bar" aria-hidden="true"></span>
+      <span class="site-header__toggle-bar" aria-hidden="true"></span>
+    </button>
+
+    <nav
+      id="primary-navigation"
+      class="site-header__nav"
+      [class.site-header__nav--open]="menuOpen()"
+      aria-label="Primary"
+    >
+      @for (link of links; track link.fragment) {
+        <a
+          class="site-header__link"
+          [class.site-header__link--active]="activeFragment() === link.fragment"
+          [routerLink]="['/']"
+          [fragment]="link.fragment"
+          (click)="closeMenu()"
+        >
+          {{ link.label }}
+        </a>
+      }
+      <a
+        class="btn btn--small btn--primary site-header__cta"
+        [routerLink]="['/']"
+        fragment="contact"
+        (click)="closeMenu()"
+      >
+        Let's talk
+      </a>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,25 @@
+<section id="leadership" class="leadership section theme--dark" aria-label="Leadership and communication">
+  <div class="container">
+    <app-section-heading
+      eyebrow="Leadership and communication"
+      title="Leading through shared work."
+      lede="Capabilities developed while coordinating training and events at Tourism Society of DIIT."
+    />
+
+    <div class="leadership__role" appReveal>
+      <p class="eyebrow">{{ role.organization }}</p>
+      <h3>{{ role.role }}</h3>
+      <p class="leadership__period">{{ role.period }}</p>
+    </div>
+
+    <ol class="leadership__grid">
+      @for (capability of capabilities; track capability.title; let i = $index) {
+        <li class="leadership__item" appReveal>
+          <span class="leadership__index" aria-hidden="true">0{{ i + 1 }}</span>
+          <h3>{{ capability.title }}</h3>
+          <p>{{ capability.description }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>

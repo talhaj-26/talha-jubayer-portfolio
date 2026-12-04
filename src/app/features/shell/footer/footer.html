@@ -1,0 +1,40 @@
+<footer class="site-footer theme--dark">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div>
+        <p class="site-footer__name">{{ profile.name }}</p>
+        <p class="site-footer__tagline">{{ profile.tagline }}</p>
+
+        <nav class="site-footer__nav" aria-label="Footer">
+          <a [routerLink]="['/']" fragment="about">About</a>
+          <a [routerLink]="['/']" fragment="work">Projects</a>
+          <a [routerLink]="['/']" fragment="experience">Experience</a>
+          <a [routerLink]="['/']" fragment="contact">Contact</a>
+          <a [routerLink]="['/work', 'travixa']">Case study</a>
+        </nav>
+      </div>
+
+      <div class="site-footer__connect">
+        <nav class="site-footer__socials" aria-label="Social links">
+          @for (link of profile.socialLinks; track link.url) {
+            <a
+              class="site-footer__social"
+              [href]="link.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              [attr.aria-label]="link.label"
+            >
+              <app-social-icon [label]="link.label" />
+            </a>
+          }
+        </nav>
+        <a class="site-footer__email" [href]="'mailto:' + profile.email">{{ profile.email }}</a>
+      </div>
+    </div>
+
+    <div class="site-footer__meta">
+      <p>© {{ year }} {{ profile.name }}. All rights reserved.</p>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>

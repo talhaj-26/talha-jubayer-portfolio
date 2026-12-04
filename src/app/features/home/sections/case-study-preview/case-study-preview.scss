@@ -1,0 +1,91 @@
+@use '../../../../../styles/mixins' as m;
+
+.case-preview {
+  &__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: start;
+    gap: var(--space-2xl);
+
+    @include m.down(lg) {
+      grid-template-columns: 1fr;
+      gap: var(--space-lg);
+    }
+  }
+
+  &__visual {
+    @include m.up(lg) {
+      position: sticky;
+      top: calc(var(--header-height) + var(--space-lg));
+    }
+  }
+
+  &__content {
+    display: grid;
+    gap: var(--space-lg);
+  }
+
+  &__block {
+    h3 {
+      margin-bottom: var(--space-2xs);
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    p {
+      color: var(--text-secondary);
+      font-size: 0.9375rem;
+    }
+  }
+
+  &__stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs);
+
+    li {
+      padding: var(--space-3xs) var(--space-2xs);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-pill);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+  }
+
+  &__capabilities {
+    display: grid;
+    gap: var(--space-2xs);
+    counter-reset: capability;
+
+    li {
+      position: relative;
+      padding-inline-start: var(--space-lg);
+      color: var(--text-secondary);
+      font-size: 0.9375rem;
+      counter-increment: capability;
+
+      &::before {
+        content: '0' counter(capability);
+        position: absolute;
+        inset-inline-start: 0;
+        top: 0.15em;
+        color: var(--accent);
+        font-family: var(--font-display);
+        font-size: 0.875rem;
+      }
+    }
+  }
+
+  &__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+
+  &__note {
+    color: var(--text-muted);
+    font-size: 0.8125rem;
+  }
+}

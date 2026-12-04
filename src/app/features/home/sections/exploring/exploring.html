@@ -1,0 +1,23 @@
+<section id="exploring" class="exploring section theme--light" aria-label="Currently exploring">
+  <div class="container">
+    <app-section-heading
+      eyebrow="Currently exploring"
+      title="What I'm learning next."
+      lede="Interests and learning goals — not claims of professional proficiency."
+    />
+
+    <ol class="exploring__grid">
+      @for (interest of interests; track interest.title) {
+        <li class="exploring__item" appReveal>
+          <div class="exploring__head">
+            <h3>{{ interest.title }}</h3>
+            @if (interest.status) {
+              <span class="exploring__status">{{ interest.status }}</span>
+            }
+          </div>
+          <p>{{ interest.description }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
