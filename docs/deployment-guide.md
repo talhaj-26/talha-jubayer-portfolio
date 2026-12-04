@@ -1,102 +1,74 @@
-# Free Deployment Guide
+# Free Deployment Guide — GitHub Pages
 
-**Recommended platform: Cloudflare Pages (free tier).** It serves static files, HTTPS, SPA fallback
-and custom headers without a paid plan. No domain purchase is required; a `*.pages.dev` URL is
-provided automatically.
+## Live deployment
 
-Nothing has been deployed publicly. Repository changes and deployment require explicit permission.
+- **Live URL:** https://talhaj-26.github.io/talha-jubayer-portfolio/
+- **Repository:** https://github.com/talhaj-26/talha-jubayer-portfolio
+- **Hosting:** GitHub Pages, free public `*.github.io` site
+- **Source branch:** `gh-pages`
+- **Default development branch:** `main`
 
-## Prerequisites
-
-- A GitHub/GitLab repository containing this project (not performed here).
-- Node.js 20.x on the build machine (matches the local Node 20.20.2 used for verification).
-- No paid services, domains or environment secrets.
+Vercel was the preferred platform, but no Vercel CLI/account authorization was available in this
+environment and browser authorization was not possible. GitHub Pages is a free, reliable fallback
+for a static Angular site and is already deployed and verified.
 
 ## Exact build settings
 
 | Setting | Value |
 |---|---|
-| Build command | `npm run build` |
+| Build command | `npm run build -- --base-href /talha-jubayer-portfolio/` |
 | Output directory | `dist/talha-jubayer-portfolio/browser` |
-| Root directory | repository root |
 | Node version | 20 |
+| Published branch | `gh-pages` |
 
-## Steps (Cloudflare Pages)
+## Automatic deployments
 
-1. Push the repository to your Git provider.
-2. In Cloudflare Dashboard → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
-3. Select the repository and branch.
-4. Set build command and output directory exactly as above.
-5. Add environment variable `NODE_VERSION = 20` if the platform default differs.
-6. Deploy. Cloudflare will build with `npm run build` and publish the `browser` directory.
-7. Open the provided `*.pages.dev` URL and verify `/work/travixa` and a hard refresh of that route.
+`.github/workflows/deploy-pages.yml` runs on every push to `main`:
 
-### SPA routing
+1. Checks out the repository.
+2. Installs dependencies with `npm ci`.
+3. Builds with the Pages base href.
+4. Copies `index.html` to `404.html` so direct case-study routes render the Angular app.
+5. Publishes the build output to the `gh-pages` branch.
 
-`public/_redirects` is copied into the output by Angular and contains:
+GitHub Pages serves that branch automatically at the live URL above. No secrets or environment
+variables are exposed to the frontend.
 
-```
-/* /index.html 200
-```
+## SPA routing
 
-This makes `/work/:slug` and all in-page routes resolve to the Angular app instead of a 404.
+`/work/:slug` requests to GitHub Pages return an HTTP 404 status but serve the custom `404.html`,
+which is a copy of the Angular `index.html`. The browser then boots Angular and the router renders
+the correct case-study page. This is the standard GitHub Pages SPA fallback.
 
-### Headers and caching
+`public/_redirects` and `public/_headers` remain in the source for Cloudflare/Netlify compatibility;
+GitHub Pages ignores them.
 
-`public/_headers` is also copied into the output. It sets:
+## Assets
 
-- `X-Content-Type-Options: nosniff`
-- `X-Frame-Options: DENY`
-- `Referrer-Policy: strict-origin-when-cross-origin`
+All assets are under `public/` and copied into the deployment:
 
-### Assets
+- `public/images/profile/talha-profile.jpg` — actual profile photograph.
+- `public/files/Talha-Jubayer-CV.pdf` — intentionally public CV, opens in browser PDF viewer.
+- `public/images/projects/travixa-android-home.jpg` — genuine Android app screenshot.
+- `public/favicon.svg`, `public/favicon.ico`, `public/favicon-32.png` — TJ favicons.
 
-All production assets are under `public/` and copied verbatim:
-
-- `public/images/profile/talha-profile.jpg` — the actual professional profile photograph.
-- `public/favicon.svg`, `public/favicon.ico` and `public/favicon-32.png` — TJ brand favicons.
-- `public/_redirects`, `public/_headers` — hosting configuration.
-
-To replace the photograph, put the new file in `public/images/profile/` and update `photoUrl` in
-`src/app/data/profile.data.ts`. Sensitive local files are excluded by `.gitignore`.
-
-## Alternative free platforms
-
-### Netlify (free tier)
-
-Same build command and output directory. `_redirects` and `_headers` are natively supported. No
-extra configuration is needed. Free-tier build minutes and bandwidth apply.
-
-### GitHub Pages (free tier)
-
-Requires a base-href-aware build because Pages serves from a repository subpath:
-
-```
-npm run build -- --base-href /<repository-name>/
-```
-
-Publish `dist/talha-jubayer-portfolio/browser`. `_redirects` is ignored by GitHub Pages; copy
-`index.html` to `404.html` after each build to support direct case-study routes. A custom domain is
-optional and not required.
+No credentials, private documents, `.env` files, `.blend` sources or personal reference photos are
+published.
 
 ## Free-tier limitations
 
-- Build minutes and bandwidth are capped; profile images and other assets count toward bandwidth.
-- No backend, SSR, server-side redirects or environment secrets are available/needed.
-- `*.pages.dev` / `netlify.app` subdomains are free; a custom domain would have to be supplied by you.
-- Cache control on GitHub Pages is platform-managed and cannot use `_headers`.
+- GitHub Pages can be temporarily unavailable during provider incidents; 100% uptime is not promised.
+- Repository size and bandwidth limits apply; large images and the CV count toward them.
+- No backend, SSR, server-side redirects or private environment variables are available.
+- A custom domain is optional and was not purchased.
 
 ## Rollback
 
-- **Cloudflare Pages:** open the deployment history, choose the last known-good deployment and click
-  **Rollback to this deployment**.
-- **Netlify:** **Deploys** → select a previous deploy → **Publish deploy**.
-- **GitHub Pages:** redeploy the previous known-good commit or revert the commit locally and push.
-- Locally verify with `npm run build` before redeploying.
+- Re-run the workflow from a previous known-good `main` commit, or
+- redeploy an earlier `gh-pages` commit, or
+- revert the `main` commit and push; the workflow republishes automatically.
 
 ## Security reminder
 
-Do not commit `.env`, `*.pem`, `*.key` or unrelated personal files. `.gitignore` covers environment
-files and credentials. Do not expose repository secrets in client-side code; this project needs none.
-
-No public deployment was performed as part of Task 10.
+Do not commit `.env`, `*.pem`, `*.key`, `*.p12`, `*.pfx`, private photos or unrelated personal
+documents. `.gitignore` covers environment files and credentials.

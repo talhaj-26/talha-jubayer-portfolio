@@ -326,13 +326,14 @@ Current result: build passed; 2 test files, 7 tests passed; production dependenc
 
 বিস্তারিত: `docs/deployment-guide.md`
 
-- Recommended: **Cloudflare Pages free tier**
-- Build command: `npm run build`
+- **Live URL:** `https://talhaj-26.github.io/talha-jubayer-portfolio/`
+- **Source repo:** `https://github.com/talhaj-26/talha-jubayer-portfolio`
+- Hosting: **GitHub Pages free plan**; Vercel CLI/account authorization না থাকায় free fallback হিসেবে Pages ব্যবহার করা হয়েছে।
+- Build command: `npm run build -- --base-href /talha-jubayer-portfolio/`
 - Output: `dist/talha-jubayer-portfolio/browser`
-- SPA fallback: `public/_redirects`
-- Security headers: `public/_headers`
-- Domain optional; `*.pages.dev` free।
-- Public deployment করা হয়নি; অনুমতি ছাড়া করবেন না।
+- Published branch: `gh-pages`; `.github/workflows/deploy-pages.yml` `main`-এ push হলে auto-deploy করে।
+- SPA fallback: `404.html` = `index.html` copy, যাতে `/work/:slug` direct refresh কাজ করে।
+- HTTPS GitHub Pages দ্বারা enforced; custom domain কেনা হয়নি।
 
 ---
 

@@ -3,16 +3,25 @@
 Premium Angular 21 personal portfolio for Talha Jubayer — Software Developer focused on full-stack
 development. **Turning Ideas Into Digital Solutions.**
 
+- **Live portfolio:** https://talhaj-26.github.io/talha-jubayer-portfolio/
+- **Source repository:** https://github.com/talhaj-26/talha-jubayer-portfolio
+
 ## Features
 
 - 13 cinematic portfolio sections + lazy case-study routes (`/work/:slug`)
 - Static professional profile photograph
 - View CV action opening `public/files/Talha-Jubayer-CV.pdf` in a new browser tab
+- Contact links including email, GitHub, LinkedIn, Facebook, X and WhatsApp
 - GSAP/ScrollTrigger motion, custom cursor, magnetic interactions and ambient canvas background
 - Seven verified projects, including the separate TRAVIXA Android App
-- Responsive, accessible, reduced-motion aware
+- Responsive, accessible and reduced-motion aware
 
-## Commands
+## Technology stack
+
+Angular 21, TypeScript (strict), SCSS, Angular Router, standalone components, GSAP 3 + ScrollTrigger.
+No backend, SSR, database, 3D character or paid service is required.
+
+## Local development
 
 ```bash
 npm install
@@ -22,24 +31,39 @@ npm test
 npm audit --omit=dev
 ```
 
-## Documentation
+For a local build that matches the deployed subpath:
 
-- Bangla project documentation: [`docs/PROJECT_DOCUMENTATION_BN.md`](docs/PROJECT_DOCUMENTATION_BN.md)
-- Free deployment guide: [`docs/deployment-guide.md`](docs/deployment-guide.md)
-- Asset sources & licences: [`docs/ASSET_ATTRIBUTION.md`](docs/ASSET_ATTRIBUTION.md)
+```bash
+npm run build -- --base-href /talha-jubayer-portfolio/
+```
+
+## Deployment
+
+- **Platform:** GitHub Pages (free plan, public `*.github.io` site)
+- **Source branch:** `gh-pages`
+- **Automatic deployments:** pushes to `main` run `.github/workflows/deploy-pages.yml`, build with the
+  Pages base href, copy `index.html` to `404.html` for SPA fallback and publish to `gh-pages`
+- **Build command:** `npm run build -- --base-href /talha-jubayer-portfolio/`
+- **Output directory:** `dist/talha-jubayer-portfolio/browser`
+- **HTTPS:** enforced by GitHub Pages
+- **Custom domain:** optional; none purchased or configured
+
+Free-plan limitations: provider outages, usage limits and no server-side rendering can affect
+availability. The site is public and does not depend on the owner's computer.
 
 ## Assets
 
 - Profile photo: `public/images/profile/talha-profile.jpg`
 - CV: `public/files/Talha-Jubayer-CV.pdf`
-- Android screenshot: `public/images/projects/travixa-android-home.jpg`
+- TRAVIXA Android screenshot: `public/images/projects/travixa-android-home.jpg`
 - Favicons: `public/favicon.svg`, `public/favicon.ico`, `public/favicon-32.png`
 
-No backend, SSR, database, 3D character or paid service is required.
+See [`docs/ASSET_ATTRIBUTION.md`](docs/ASSET_ATTRIBUTION.md) for sources and licences.
 
-## Static hosting
+## Documentation
 
-Recommended: Cloudflare Pages free tier. Build command `npm run build`, output
-`dist/talha-jubayer-portfolio/browser`. SPA fallback is provided by `public/_redirects`.
+- Bangla project documentation: [`docs/PROJECT_DOCUMENTATION_BN.md`](docs/PROJECT_DOCUMENTATION_BN.md)
+- Deployment guide: [`docs/deployment-guide.md`](docs/deployment-guide.md)
+- Asset attribution: [`docs/ASSET_ATTRIBUTION.md`](docs/ASSET_ATTRIBUTION.md)
 
-No commit, push or deployment has been performed by the assistant.
+The live website and the source repository are different URLs; the live website is the one above.
